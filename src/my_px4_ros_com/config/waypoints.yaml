@@ -1,0 +1,26 @@
+# state_machine 航点配置文件
+# 格式：[x1, y1, z1, yaw1, x2, y2, z2, yaw2, ...]
+# 坐标系：NED（North=北, East=东, Down=下）
+# z 为 Down 方向：负值 = 向上（如 -5.0 表示高度 5m）
+# yaw：偏航角 [rad]，范围 -PI..+PI（-3.14 = 朝南, 0 = 朝北）
+#
+# 用法：
+#   ros2 run my_px4_ros_com state_machine --ros-args --params-file src/my_px4_ros_com/config/waypoints.yaml
+#
+# 当前配置：逆时针正方形 5m 高度
+
+state_machine_node:
+  ros__parameters:
+    waypoints: [
+      5.0,  0.0, -5.0, -3.14,   # 航点1: 北5m, 高度5m, 朝南
+      5.0,  5.0, -5.0, -3.14,   # 航点2: 北5m, 东5m
+      0.0,  5.0, -5.0, -3.14,   # 航点3: 东5m
+     -5.0,  0.0, -5.0, -3.14,   # 航点4: 南5m
+      0.0, -5.0, -5.0, -3.14,   # 航点5: 西5m
+      0.0,  0.0, -5.0, -3.14    # 航点6: 回到原点上方
+    ]
+    require_valid_position: false   # false=宽松（仅检查z非零）, true=严格（要求EKF validity flags）
+    takeoff_altitude: 5.0
+    acceptance_radius: 1.0
+    takeoff_hover_time: 3.0
+    hover_before_land: 2.0

@@ -1,0 +1,5 @@
+# Submit a variable-length waypoint sequence to the controller.
+Waypoint[] waypoints       # list of NED waypoints
+---
+bool accepted              # true if controller accepted the mission
+string message             # status / rejection reason
